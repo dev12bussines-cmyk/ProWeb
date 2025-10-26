@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Magic Smart</title>
+  <style>
+    #clock {
+      font-size: 60px; /* حجم الخط */
+      color: #000; /* اللون الأسود */
+      text-align: center; /* توسيط النص */
+      text-shadow: 0 0 20px #00ffcc; /* ظل مضيء خلف الأرقام */
+      margin-top: 50px; /* مسافة من الأعلى */
+      font-family: 'Courier New', monospace; /* نوع الخط */
+    }
+    body {
+      background-color: cadetblue;
+      text-align: center;
+      font-family: 'Courier New', monospace;
+    }
+    button {
+      font-size: 20px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Hi! To Magic Smart Watch!</h1>
+  <p>So, This is Watch!</p>
+
+  <!-- 👇 الساعة فوق الأزرار -->
+  <div id="clock">12:00:00 AM</div>
+
+  <!-- الأزرار -->
+  <button id="colorBtn" style="background-color: #005ae0; color: rgb(10, 2, 2);">Sad</button>
+  <button id="colorBtn1" style="background-color: #e00000; color: rgb(10, 2, 2);">Angry</button>
+  <button id="colorBtn2" style="background-color: #15ff00; color: rgb(10, 2, 2);">Bored</button>
+  <button id="colorBtn3" style="background-color: #ff00d4; color: rgb(10, 2, 2);">Happy</button>
+  <button id="colorBtn4" style="background-color: cadetblue; color: #000;">Default</button>
+
+  <!-- سكريبت تصحيح الأزرار -->
+  <script>
+    const btn = document.getElementById("colorBtn");
+    const btn1 = document.getElementById("colorBtn1");
+    const btn2 = document.getElementById("colorBtn2");
+    const btn3 = document.getElementById("colorBtn3");
+    const btn4 = document.getElementById("colorBtn4");
+
+    btn.addEventListener("click", () => document.body.style.backgroundColor = btn.style.backgroundColor);
+    btn1.addEventListener("click", () => document.body.style.backgroundColor = btn1.style.backgroundColor);
+    btn2.addEventListener("click", () => document.body.style.backgroundColor = btn2.style.backgroundColor);
+    btn3.addEventListener("click", () => document.body.style.backgroundColor = btn3.style.backgroundColor);
+    btn4.addEventListener("click", () => document.body.style.backgroundColor = btn4.style.backgroundColor);
+  </script>
+
+  <!-- سكريبت الساعة -->
+  <script>
+    function updateClock() {
+      let now = new Date();
+      let h = now.getHours();
+      let m = String(now.getMinutes()).padStart(2, '0');
+      let s = String(now.getSeconds()).padStart(2, '0');
+      let period = "AM";
+
+      if (h >= 12) period = "PM";
+      if (h == 0) h = 12;
+      else if (h > 12) h -= 12;
+
+      h = String(h).padStart(2, '0');
+      document.getElementById('clock').textContent = `${h}:${m}:${s} ${period}`;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+    </script>
+
+<div style="text-align: center; margin-top: 20px;">
+  <input type="text" id="feedback" placeholder="Write your opinion here"><br><br>
+  <button onclick="submitFeedback()">Submit</button>
+
+  <!-- المكان اللي هيظهر فيه الرأي -->
+  <div id="showFeedback" style="margin-top: 20px; font-size: 16px; color: #000;"></div>
+</div>
+
+<script>
+function submitFeedback() {
+  const feedback = document.getElementById("feedback").value;
+  if(feedback.trim() !== "") {
+    document.getElementById("showFeedback").textContent = "Your opinion: " + feedback;
+    document.getElementById("feedback").value = ""; // يمسح الصندوق بعد الإرسال
+  }
+}
+</script>
+</body>
+</html>
